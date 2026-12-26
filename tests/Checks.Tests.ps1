@@ -8,7 +8,7 @@ function Use-NbProfile {
     return (Get-NbFacts)
 }
 
-function Get-NbTestResult { param($Facts, [string]$Id) return @(Invoke-NbChecks -Facts $Facts -Only @($Id))[0].Result }
+function Get-NbTestResult { param($Facts, [string]$Id); return @(Invoke-NbChecks -Facts $Facts -Only @($Id))[0].Result }
 
 function Get-NbFakeState {
     # Everything a fix could change, as text, to prove undo puts it all back.
@@ -249,7 +249,7 @@ It 'the speed test saves results and compares with the first one' {
 It 'a blocked download test still saves the other measurements' {
     $f = Use-NbProfile 'fast-already'
     $script:Fake.Ping.Mbps = 'throw'
-    function Invoke-NbLoadTest { param([string]$PingTarget, [int]$Seconds) throw 'no route to speed test' }
+    function Invoke-NbLoadTest { param([string]$PingTarget, [int]$Seconds); throw 'no route to speed test' }
     try {
         $t = Invoke-NbSpeedTest -Facts $f
         Assert-Equal $null $t.DownMbps
@@ -262,11 +262,11 @@ It 'a blocked download test still saves the other measurements' {
 It 'choosing a DNS service takes exactly one' {
     $f = Use-NbProfile 'slow-router-dns'
     $entry = @(Invoke-NbChecks -Facts $f -Only @('fastest-dns'))[0]
-    function Read-Host { param([string]$Prompt) return '3,1' }
+    function Read-Host { param([string]$Prompt); return '3,1' }
     $pick = @(Read-NbItemChoice -Entry $entry 6>$null)
     Assert-Equal 1 $pick.Count
     Assert-Equal 'Quad9' $pick[0].Key
-    function Read-Host { param([string]$Prompt) return '' }
+    function Read-Host { param([string]$Prompt); return '' }
     $pick = @(Read-NbItemChoice -Entry $entry 6>$null)
     Assert-Equal 'Cloudflare' (($pick | ForEach-Object { $_.Key }) -join ',')
 }

@@ -1,7 +1,7 @@
 # Ui.ps1
 # Everything that prints or asks. Kept apart from Core so the engine can be tested.
 
-function Write-NbLine { param([string]$Text = '', [string]$Color = 'Gray') Write-Host $Text -ForegroundColor $Color }
+function Write-NbLine { param([string]$Text = '', [string]$Color = 'Gray'); Write-Host $Text -ForegroundColor $Color }
 
 function Write-NbWrapped {
     param([string]$Text, [string]$Indent = '      ', [string]$Color = 'Gray', [int]$Width = 92)

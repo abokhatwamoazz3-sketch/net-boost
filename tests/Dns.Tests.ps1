@@ -1,6 +1,6 @@
 # DNS packets, the benchmark maths and the "is it clearly faster" rule.
 
-function ConvertTo-NbHex { param([byte[]]$Bytes) return (($Bytes | ForEach-Object { $_.ToString('x2') }) -join ' ') }
+function ConvertTo-NbHex { param([byte[]]$Bytes); return (($Bytes | ForEach-Object { $_.ToString('x2') }) -join ' ') }
 
 function New-NbTestResponse {
     # example.com, a CNAME, two A records and one AAAA, names compressed.
@@ -82,7 +82,7 @@ It 'median and ping statistics' {
     Assert-Equal 13.3 $s.Jitter
 }
 
-function New-NbBenchRow { param($Label, $Score, $Fail = 0, [switch]$Current, $Provider = $null) return [pscustomobject]@{ Label = $Label; Address = $Label; Provider = $Provider; IsCurrent = [bool]$Current; Rank = $(if ($Current) { 0 } else { 99 }); Family = 'IPv4'; Score = $Score; FailPercent = $Fail; CachedMs = $Score; UncachedMs = $Score } }
+function New-NbBenchRow { param($Label, $Score, $Fail = 0, [switch]$Current, $Provider = $null); return [pscustomobject]@{ Label = $Label; Address = $Label; Provider = $Provider; IsCurrent = [bool]$Current; Rank = $(if ($Current) { 0 } else { 99 }); Family = 'IPv4'; Score = $Score; FailPercent = $Fail; CachedMs = $Score; UncachedMs = $Score } }
 
 It 'switches only when clearly faster (20% and 10 ms)' {
     $cases = @(

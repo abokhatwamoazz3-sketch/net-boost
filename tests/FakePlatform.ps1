@@ -52,7 +52,7 @@ function Get-NbAdapters {
         })
 }
 
-function Get-NbFakeAdapter { param([int]$Index) return @($script:Fake.Adapters | Where-Object { $_.Index -eq $Index })[0] }
+function Get-NbFakeAdapter { param([int]$Index); return @($script:Fake.Adapters | Where-Object { $_.Index -eq $Index })[0] }
 
 function Test-NbDomainJoined { return [bool]$script:Fake.DomainJoined }
 function Test-NbVpnConnected { return [bool]$script:Fake.VpnConnected }
@@ -77,7 +77,7 @@ function Reset-NbDnsServers {
     $a.DnsV6 = @($a.DhcpV6); $a.V6Static = $false
 }
 
-function Find-NbAdapterIndex { param([int]$Index, [string]$Alias) return $Index }
+function Find-NbAdapterIndex { param([int]$Index, [string]$Alias); return $Index }
 function Clear-NbDnsCache { [void]$script:Fake.Calls.Add('clear dns cache') }
 
 function Send-NbDnsQuery {
@@ -114,7 +114,7 @@ function Get-NbDeliveryOptimization {
     if (-not $script:Fake.Do) { return $null }
     return [pscustomobject]@{ Mode = $script:Fake.Do.Mode; Provider = $script:Fake.Do.Provider }
 }
-function Set-NbDeliveryOptimization { param([string]$Mode) [void]$script:Fake.Calls.Add('do ' + $Mode); $script:Fake.Do.Mode = $Mode }
+function Set-NbDeliveryOptimization { param([string]$Mode); [void]$script:Fake.Calls.Add('do ' + $Mode); $script:Fake.Do.Mode = $Mode }
 
 function Set-NbAdapterPowerSaving {
     param([string]$Adapter, [string]$Value)

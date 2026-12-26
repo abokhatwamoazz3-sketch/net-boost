@@ -26,7 +26,7 @@ function Register-NbCheck {
 }
 
 function Get-NbChecks { return @($script:NbChecks.Values) }
-function Get-NbCheck { param([string]$Id) return $script:NbChecks[$Id] }
+function Get-NbCheck { param([string]$Id); return $script:NbChecks[$Id] }
 
 function Get-NbCheckFiles {
     param([Parameter(Mandatory)][string]$Folder)
